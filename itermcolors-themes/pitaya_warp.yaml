@@ -1,0 +1,27 @@
+name: "Pitaya"
+accent: "#18C1C4" # UI accent, e.g. to indicate active tabs
+cursor: "#F85E9F"
+background:
+  top: "#422b62"
+  bottom: "#181036"
+foreground: "#FEFEFF"
+details: "darker"
+terminal_colors:
+  normal:
+    black: "#8786AC"
+    red: "#fd4a75"
+    green: "#45F5CF"
+    yellow: "#f5d131"
+    blue: "#7998F2"
+    magenta: "#a56CF5"
+    cyan: "#80FCFF"
+    white: "#f1f1f1"
+  bright:
+    black: "#5C5C61"
+    red: "#fe6187"
+    green: "#6df7d9"
+    yellow: "#fce687"
+    blue: "#95acf1"
+    magenta: "#b991f1"
+    cyan: "#a1f7f8"
+    white: "#feffff"
