@@ -372,20 +372,22 @@ pipx ensurepath
 # pipx completions
 pipx install black
 pipx install blast-radius
+pipx install build
 pipx install dvc
-pipx install gcalcli
-pipx install github-activity
-pipx install hatch
+pipx install esbonio
+pipx install grayskull
 pipx install isort
 pipx install nox
-pipx install pdm
 pipx install pre-commit
+pipx install prek
 pipx install ruff
 pipx install tox
 pipx install twine
 pipx install deptree
 pipx install interrogate
 pipx install uv
+pipx install zizmor
+pipx install watchgha
 
 ############
 # Node

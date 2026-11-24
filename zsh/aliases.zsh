@@ -71,10 +71,6 @@ alias gitm='gitmoji -c'
 # pyenv
 alias pyenv-env='ls ~/.pyenv/versions'
 
-# because yoink! fetch and merge master
-alias yoink='git checkout master && git fetch upstream master && git merge upstream/master'
-alias yoinkk='git checkout main && git fetch upstream main && git merge upstream/main'
-
 # brew stuff
 alias brewu='brew update && brew upgrade && brew cleanup'
 
@@ -110,8 +106,18 @@ alias lkc-cim='lakectl local commit . -m'
 alias fancyrm='pipx run hatch-fancy-pypi-readme | pipx run rich-cli --markdown --hyperlinks -'
 
 # colima
-alias colima-s='colima start'
-alias colima-sb='colima start --cpu 4 --memory 8'
+alias colima-s='colima start \
+  --cpu 4 \
+  --memory 8 \
+  --disk 100 \
+  --vm-type vz \
+  --vz-rosetta \
+  --mount-type virtiofs'
+  # https://lima-vm.io/docs/config/mount/
+alias colima-sb='colima start \
+  --cpu 4 \
+  --memory 8 \
+  --vmtype qemu'
 
 # watch_gha_runs
 alias wa='watch_gha_runs'

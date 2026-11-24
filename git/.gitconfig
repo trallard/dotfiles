@@ -33,7 +33,6 @@
 	sw = git switch
 	fpa = fetch --prune --all --tags
 	mffo = merge --ff-only
-	new = log master..upstream/master
 	s = status -s  						# short status
 	ss = status -s -b --show-stash 		# short status including stash
 
@@ -138,6 +137,23 @@
     # The switch $1 is to get an entry in the reflog now, in case we need to recover the branch.
     brdel = "!f() { : git show; git switch $1 && git switch - && git branch -D $1 && git push ${2:-origin} --delete $1; }; f"
 
+	# Show the divergent history of my branch and its upstream
+    y = "!f() { git log --oneline --graph HEAD @{u} $(git merge-base HEAD @{u})^!; }; f"
+
+	# Push -f safely
+    pushf = push --force-with-lease
+
+	# Move branch to a new base
+	movebranch = "!f() { \
+        : git show; \
+        git rebase --onto $2 $(git merge-base $1 @); \
+    }; f"
+
+	new = "!f() {\
+			log $(git primary)..upstream/$(git primary); \
+			};f"
+	new = log master..upstream/master
+
 	# ------------------------------------------------------------------------------
 	# Code review and collaboration
 	# Credit an author on the latest commit (Name, email)
@@ -217,15 +233,12 @@
 	clean = git-lfs clean -- %f
 [init]
 	defaultBranch = main
-[gpg]
-	program = gpg
-	format = openpgp
 [commit]
 	gpgSign = false
 [tag]
 	forceSignAnnotated = false
 [gpg "ssh"]
-	program = ssh-keygen
+	program =
 	allowedSignersFile =
 
 [branch]
@@ -235,3 +248,6 @@
 	user = trallard
 [interactive]
 	diffFilter = diff-so-fancy --patch
+[gpg]
+	program = gpg
+	format =
