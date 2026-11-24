@@ -26,6 +26,9 @@ export PATH="$PATH:$HOME/Applications/Visual Studio Code.app/Contents/Resources/
 # ensure we can find the docker host
 export DOCKER_HOST="unix://${HOME}/.colima/default/docker.sock"
 
+# Add local bin
+export PATH="$PATH:$HOME/.local/bin"
+
 # ------------------------------------------------------------------------------
 # Zsh theme
 # ------------------------------------------------------------------------------
@@ -174,6 +177,19 @@ export SSH_AUTH_SOCK=/Users/trallard/Library/Containers/com.maxgoedjen.Secretive
 # Add broot
 source /Users/trallard/.config/broot/launcher/bash/br
 
+# >>> mamba initialize >>>
+# !! Contents within this block are managed by 'mamba shell init' !!
+export MAMBA_EXE='/Users/trallard/miniforge3/bin/mamba';
+export MAMBA_ROOT_PREFIX='/Users/trallard/miniforge3';
+__mamba_setup="$("$MAMBA_EXE" shell hook --shell zsh --root-prefix "$MAMBA_ROOT_PREFIX" 2> /dev/null)"
+if [ $? -eq 0 ]; then
+    eval "$__mamba_setup"
+else
+    alias mamba="$MAMBA_EXE"  # Fallback on help from mamba activate
+fi
+unset __mamba_setup
+# <<< mamba initialize <<<
+
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
 __conda_setup="$('/Users/trallard/miniforge3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
@@ -195,3 +211,4 @@ fi
 
 # add pixi completions
 eval "$(pixi completion --shell zsh)"
+[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh

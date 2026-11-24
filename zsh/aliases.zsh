@@ -44,10 +44,10 @@ alias npm-list='npm list -g --depth=0'
 alias npm-update='npm install -g npm'
 
 # shortcuts to some folders
-alias ch-gh='cd Documents/github'
-alias ch-gh-tr='cd Documents/github/trallard'
-alias ch-gh-qs='cd Documents/github/quansight'
-alias ch-gh-qsc='cd Documents/github/quansight-clients'
+alias ch-gh='cd dev/github'
+alias ch-gh-tr='cd dev/github/trallard'
+alias ch-gh-qs='cd dev/github/quansight'
+alias ch-gh-qsc='cd dev/github/quansight-clients'
 
 # cat is bat
 alias cat='bat'

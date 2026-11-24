@@ -66,8 +66,8 @@
     # laravel_version       # laravel php framework version (https://laravel.com/)
     # java_version          # java version (https://www.java.com/)
     # package               # name@version from package.json (https://docs.npmjs.com/files/package.json)
-    rbenv                   # ruby version from rbenv (https://github.com/rbenv/rbenv)
-    rvm                     # ruby version from rvm (https://rvm.io)
+    # rbenv                   # ruby version from rbenv (https://github.com/rbenv/rbenv)
+    # rvm                     # ruby version from rvm (https://rvm.io)
     # fvm                     # flutter version management (https://github.com/leoafarias/fvm)
     # luaenv                  # lua version from luaenv (https://github.com/cehoffman/luaenv)
     # jenv                    # java version from jenv (https://github.com/jenv/jenv)
@@ -331,6 +331,11 @@
     typeset -g POWERLEVEL9K_DIR_LABS_BACKGROUND=12
     typeset -g POWERLEVEL9K_DIR_LABS_FOREGROUND=0
     typeset -g POWERLEVEL9K_DIR_LABS_SHORTENED_FOREGROUND=0
+    # Styling for PBC
+    typeset -g POWERLEVEL9K_DIR_PBC_VISUAL_IDENTIFIER_EXPANSION='🌱'
+    typeset -g POWERLEVEL9K_DIR_PBC_BACKGROUND=12
+    typeset -g POWERLEVEL9K_DIR_PBC_FOREGROUND=0
+    typeset -g POWERLEVEL9K_DIR_PBC_SHORTENED_FOREGROUND=0
     # Styling for nebari
     typeset -g POWERLEVEL9K_DIR_NEBARI_VISUAL_IDENTIFIER_EXPANSION='🪴'
     typeset -g POWERLEVEL9K_DIR_NEBARI_BACKGROUND=57
@@ -357,13 +362,14 @@
 
   # DEFINING TANIA'S DIRS
     typeset -g POWERLEVEL9K_DIR_CLASSES=(
-      '~/Documents/github/quansight-clients(|/*)'  CLIENTS     ''
-      '~/Documents/github/quansight(|/*)'  WORK     ''
-      '~/Documents/github/nebari(|/*)'  NEBARI     ''
-      '~/Documents/github/labs(|/*)'  LABS     ''
-      '~/Documents/github/trallard(|/*)'  TRALLARD     ''
-      '~/Documents/github/patches(|/*)'  PATCHES     ''
-      '~/Documents/github(|/*)'  OSS     '')
+      '~/dev/github/quansight-clients(|/*)'  CLIENTS     ''
+      '~/dev/github/quansight(|/*)'  WORK     ''
+      '~/dev/github/nebari(|/*)'  NEBARI     ''
+      '~/dev/github/labs(|/*)'  LABS     ''
+      '~/dev/github/pbc(|/*)'  PBC     ''
+      '~/dev/github/trallard(|/*)'  TRALLARD     ''
+      '~/dev/github/patches(|/*)'  PATCHES     ''
+      '~/dev/github(|/*)'  OSS     '')
 
   # Custom prefix.
   # typeset -g POWERLEVEL9K_DIR_PREFIX='in '
@@ -968,7 +974,7 @@
   # The default value of POWERLEVEL9K_ANACONDA_CONTENT_EXPANSION expands to $CONDA_PROMPT_MODIFIER
   # without the surrounding parentheses, or to the last path component of CONDA_PREFIX if the former
   # is empty.
-  typeset -g POWERLEVEL9K_ANACONDA_CONTENT_EXPANSION='${${${${CONDA_PROMPT_MODIFIER#\(}% }%\)}:+$P9K_ANACONDA_PYTHON_VERSION ${CONDA_PREFIX:t}}'
+  # typeset -g POWERLEVEL9K_ANACONDA_CONTENT_EXPANSION='${${${${CONDA_PROMPT_MODIFIER#\(}% }%\)}:+$P9K_ANACONDA_PYTHON_VERSION ${CONDA_PREFIX:t}}'
 
   # Custom icon.
   typeset -g POWERLEVEL9K_ANACONDA_VISUAL_IDENTIFIER_EXPANSION='🐍'

@@ -147,19 +147,6 @@ function showHelp() {
         "characters." \
         "Homepage: https://github.com/sharkdp/bat"
 
-    cmd "--install-pipx" \
-        "install and run python applications in isolated envs." \
-        "Homepage: https://github.com/pypa/pipx"
-
-    cmd "--install-pipx-deps" \
-        "install and run some common dependencies using pipx." \
-        "Homepage: https://github.com/pypa/pipx"
-
-    cmd "--install-black" \
-        "The self-described 'uncompromising' Python formatter." \
-        "Re-formats Python code to match PEP8 guidelines." \
-        "Homepage: https://black.readthedocs.io"
-
     cmd "--install-fd" \
         "fd is a fast replacement for find, with additional" \
         "useful features." \
@@ -184,12 +171,6 @@ function showHelp() {
         "jq is a command-line tool for extracting information" \
         "from json files." \
         "Homepage: https://stedolan.github.io/jq"
-
-    cmd "--install-pyp" \
-        "pyp lets you run arbitrary python directly from" \
-        "the command line. Great as a calculator, but can also" \
-        "manipulate piped-in text" \
-        "Homepage: https://github.com/hauntsaninja/pyp"
 
     cmd "--install-ripgrep" \
         "ripgrep (rg) is a very fast grep replacement, especially" \
