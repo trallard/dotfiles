@@ -48,6 +48,7 @@ alias ch-gh='cd dev/github'
 alias ch-gh-tr='cd dev/github/trallard'
 alias ch-gh-qs='cd dev/github/quansight'
 alias ch-gh-qsc='cd dev/github/quansight-clients'
+alias ch-gh-os='cd dev/github/patches'
 
 # cat is bat
 alias cat='bat'
@@ -65,6 +66,10 @@ alias rstudio='open -na "Rstudio"'
 alias codeh='code .'
 alias coder='code ~/.'
 
+# zed lazy aliases
+alias zedh='zed .'
+alias zedr='zed ~/.'
+
 # gitmoji
 alias gitm='gitmoji -c'
 
@@ -73,15 +78,6 @@ alias pyenv-env='ls ~/.pyenv/versions'
 
 # brew stuff
 alias brewu='brew update && brew upgrade && brew cleanup'
-
-# gcal - I use this for google calendar see .gcalcli for config
-alias gcal='gcalcli'
-alias gagenda='gcalcli --cal "🦄  Tania Allard" --lineart "fancy" agenda --nostarted'
-alias gwk='gcalcli --cal "🦄  Tania Allard" calw --monday --noweekend'
-alias g24='now=`date` && tomorrow=`date -v+1d` &&  gcalcli --cal "🦄  Tania Allard" --lineart "fancy" agenda --nostarted $now $tomorrow --details end --override-color'
-alias g24now='now=`date` && tomorrow=`date -v+1d` &&  gcalcli --cal "🦄  Tania Allard" --lineart "fancy" agenda $now $tomorrow --details end --color-now-marker brightblue'
-alias gurl='now=`date` && tomorrow=`date -v+1H` &&  gcalcli --cal "🦄  Tania Allard" --lineart "fancy" agenda --nostarted $now $tomorrow --details 'conference' --override-color --details end'
-alias gurld='now=`date` && tomorrow=`date -v+3H` &&  gcalcli --cal "🦄  Tania Allard" --lineart "fancy" agenda $now $tomorrow --details 'conference' --override-color --details end --details description'
 
 # Tree view of current dir - might remove as can use ezat
 alias tree="find . -print | sed -e 's;[^/]*/;|____;g;s;____|; |;g'"
@@ -113,11 +109,12 @@ alias colima-s='colima start \
   --vm-type vz \
   --vz-rosetta \
   --mount-type virtiofs'
-  # https://lima-vm.io/docs/config/mount/
+
+# https://lima-vm.io/docs/config/mount/
 alias colima-sb='colima start \
   --cpu 4 \
   --memory 8 \
-  --vmtype qemu'
+  --vm-type qemu'
 
 # watch_gha_runs
 alias wa='watch_gha_runs'
@@ -127,3 +124,14 @@ alias proc-dk='procs growi'
 alias proc-cpu='procs --sortd cpu'
 alias proc-s='procs --sortd state'
 alias prc='procs'
+
+# pixel-agents
+alias oficina='pixel-agents --host 127.0.0.1 --port 3100'
+
+# skill inspector https://docs.nvidia.com/skills/scanning-agent-skills
+# installed with pipx
+alias inspect-skills='skillspector scan'
+
+# apple containers
+alias cont-on='container system start'
+alias cont-off='container system stop'
